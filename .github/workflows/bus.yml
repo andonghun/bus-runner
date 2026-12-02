@@ -6,7 +6,7 @@ name: bus
 
 on:
   schedule:
-    - cron: '0 18 * * *' # 03:00 KST
+    - cron: '7 18 * * *' # 03:07 KST. 정각은 GitHub 예약이 몰려 늦거나 빠진다
   workflow_dispatch:
     inputs:
       budget:
