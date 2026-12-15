@@ -29,13 +29,13 @@ jobs:
       run:
         working-directory: sites/bus
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: andonghun/sites
           ref: main
           ssh-key: ${{ secrets.SITES_DEPLOY_KEY }}
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 20
           cache: pnpm
@@ -45,7 +45,7 @@ jobs:
       # SQLite와 OSM 결과는 Actions 캐시로 넘긴다. 캐시가 없으면(첫 실행, 7일 미사용) 이 저장소 릴리스 seed의 사본으로 시작한다.
       - name: Restore data
         id: restore
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: sites/bus/data
           key: bus-data-${{ github.run_id }}
@@ -71,7 +71,7 @@ jobs:
         run: pnpm stations && pnpm geocode
 
       - name: Save data
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         if: always()
         with:
           path: sites/bus/data
@@ -87,7 +87,7 @@ jobs:
         run: pnpm build
 
       - name: Deploy
-        uses: peaceiris/actions-gh-pages@v4
+        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4
         with:
           deploy_key: ${{ secrets.DEPLOY_KEY_BUS }}
           external_repository: andonghun/bus-site
