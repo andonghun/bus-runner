@@ -18,7 +18,8 @@ env:
 
 jobs:
   run:
-    runs-on: ubuntu-latest
+    # 저장소 변수 BUS_RUNNER=bus-mac이면 국내 IP인 맥 러너에서 돈다. GitHub 러너(해외 IP)에서 TAGO 연결이 자주 끊겨서다(2026-12-16). 변수를 지우면 ubuntu-latest로 돌아간다.
+    runs-on: ${{ vars.BUS_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 120
     defaults:
       run:
